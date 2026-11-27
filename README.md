@@ -13,6 +13,12 @@ a fork of URGENT 2025.
 The historical 2025 shell recipe remains available from the
 [`lrac-2025-final` GitHub Release](https://github.com/cisco-open/lrac_data_generation/releases/tag/lrac-2025-final).
 
+## Submission Validator
+
+Use [`lrac-validate`](docs/submission-validator.md) to check or package Track 1
+and Track 2 submissions locally. It does not download the training data or
+upload anything to Codabench.
+
 ## Release Data
 
 | Media | Sources |
@@ -297,7 +303,7 @@ and `reference.scp`.
 
 ## License
 
-The preparation code is licensed under the Apache License 2.0. Each upstream
-dataset remains governed by its own license and access terms. The generated
-release includes a dataset-specific index in `licenses/README.md`. See
-[`LICENSE`](LICENSE) for the repository license.
+The preparation and validator code and documentation are licensed under the
+Apache License 2.0. Each upstream dataset is governed by its own license and
+access terms. The generated release includes a dataset-specific index in
+`licenses/README.md`. See [`LICENSE`](LICENSE) for the repository license.

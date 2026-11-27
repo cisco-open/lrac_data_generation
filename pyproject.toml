@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lrac-data-generation"
 version = "2.0.0.dev0"
-description = "Reproducible data preparation for the LRAC Challenge"
+description = "Data preparation and submission validation for the LRAC Challenge"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 license = "Apache-2.0"
@@ -24,6 +24,12 @@ prep = [
   "scipy>=1.13,<2",
   "soundfile>=0.12.1,<1",
 ]
+validator = [
+  "numpy>=1.26,<3",
+  "openpyxl>=3.1,<4",
+  "pypdf>=5,<7",
+  "soundfile>=0.12.1,<1",
+]
 
 [dependency-groups]
 dev = [
@@ -34,9 +40,13 @@ dev = [
 
 [project.scripts]
 lrac-data = "lrac_data.cli:main"
+lrac-validate = "lrac_validator:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+lrac_validator = ["contract.json"]
 
 [tool.setuptools.data-files]
 "share/lrac-data" = ["uv.lock"]
